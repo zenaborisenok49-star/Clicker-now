@@ -12,8 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Export Windows EXE
+      - name: Setup Export Templates & Build EXE
         run: |
+          mkdir -p ~/.local/share/godot/
+          cp -r /root/.local/share/godot/export_templates ~/.local/share/godot/
           mkdir -p build/windows
           godot --headless --verbose --export-release "Windows Desktop" build/windows/NeonTokenClicker.exe
 
