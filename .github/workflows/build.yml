@@ -1,0 +1,23 @@
+name: Build Godot Project
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  export-windows:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.2.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Export Windows EXE
+        run: |
+          mkdir -p build/windows
+          godot --headless --verbose --export-release "Windows Desktop" build/windows/NeonTokenClicker.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-EXE
+          path: build/windows
