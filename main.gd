@@ -16,7 +16,7 @@ const BRICK_HEIGHT := 30.0
 const BRICK_GAP := 5.0
 
 # --- Состояние ---
-var viewport_size: Vector2
+var viewport_size: Vector2 = Vector2(1152, 648)
 var paddle_x: float = 0.0
 var ball_pos: Vector2
 var ball_velocity: Vector2
@@ -28,10 +28,15 @@ var won := false
 
 
 func _ready() -> void:
-	viewport_size = get_viewport_rect().size
+	var w = ProjectSettings.get_setting("display/window/size/viewport_width")
+	var h = ProjectSettings.get_setting("display/window/size/viewport_height")
+	if w != null and h != null and w > 0 and h > 0:
+		viewport_size = Vector2(w, h)
+	
 	paddle_x = viewport_size.x / 2.0
 	reset_ball()
 	create_bricks()
+	queue_redraw()
 
 
 func reset_ball() -> void:
@@ -155,6 +160,9 @@ func move_ball(delta: float) -> void:
 
 
 func _draw() -> void:
+	# Тёмный фон
+	draw_rect(Rect2(Vector2.ZERO, viewport_size), Color(0.1, 0.1, 0.14))
+
 	var font := ThemeDB.fallback_font
 
 	# Платформа
