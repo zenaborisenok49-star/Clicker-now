@@ -19,8 +19,8 @@ jobs:
           cp -r /root/.local/share/godot/export_templates ~/.local/share/godot/
           mkdir -p build/windows
           EXPORT_DIR="$(readlink -f build)"
-          godot --headless --verbose --import
-          godot --headless --verbose --export-release "Windows Desktop" "$EXPORT_DIR/windows/Breakout.exe"
+          godot --headless --path . --editor --quit
+          godot --headless --path . --export-release "Windows Desktop" "$EXPORT_DIR/windows/Breakout.exe"
 
       - uses: actions/upload-artifact@v4
         with:
